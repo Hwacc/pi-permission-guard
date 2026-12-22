@@ -13,6 +13,7 @@
 	},
 	"files": [
 		"extensions",
+		"examples",
 		"README.md"
 	],
 	"scripts": {

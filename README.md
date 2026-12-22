@@ -36,9 +36,35 @@ The bounded-delegation checkpoint still caps `allow` on `path` /
 `external_directory` surfaces, so `.env`, `~/.ssh/*` and policy-file asks keep
 reaching the human whatever this link returns.
 
+## Dependencies
+
+This package is a link **for** [`@gotgenes/pi-permission-system`](https://www.npmjs.com/package/@gotgenes/pi-permission-system) — it has no own npm dependencies and reads that package's service through a `globalThis` slot, so it does nothing unless the host is installed in the same Pi session:
+
+```bash
+pi install npm:@gotgenes/pi-permission-system
+```
+
+(For Magpie-managed setups: `magpie library plugin import npm:@gotgenes/pi-permission-system` / keep it in Pi's packages list.)
+
+Then install this guard:
+
+```bash
+# direct from GitHub (Pi package manager; git: ref)
+pi install git:github.com/Hwacc/pi-permission-guard
+
+# or via Magpie Library (recommended for company/Magpie-managed machines)
+magpie library plugin import Hwacc/pi-permission-guard agents=pi
+# macOS/Linux
+pi install "$HOME/.config/magpie/library/plugins/pi-permission-guard"
+# Windows PowerShell
+pi install "$env:USERPROFILE\.config\magpie\library\plugins\pi-permission-guard"
+```
+
+The guard registers `allow-benign-floor` only when `@gotgenes/pi-permission-system` emits `permissions:ready` for a session, and only takes effect if `config.json` names it in `authorizerChain` (next section).
+
 ## Config required
 
-In `~/.pi/agent/extensions/pi-permission-system/config.json`:
+In `~/.pi/agent/extensions/pi-permission-system/config.json` (a ready-to-copy example is in `examples/pi-permission-system.example.json`):
 
 ```jsonc
 {
