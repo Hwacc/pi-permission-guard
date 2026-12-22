@@ -1,0 +1,32 @@
+{
+	"name": "pi-permission-guard",
+	"version": "0.1.0",
+	"description": "Pi permission guard: auto-allows parse-failure asks for benign commands, keeps deletions and destructive commands for a human",
+	"type": "module",
+	"keywords": [
+		"pi-package"
+	],
+	"pi": {
+		"extensions": [
+			"./extensions/allow-benign-floor.ts"
+		]
+	},
+	"files": [
+		"extensions",
+		"README.md"
+	],
+	"scripts": {
+		"test": "node --test tests/guard.test.mjs"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Hwacc/pi-permission-guard.git"
+	},
+	"homepage": "https://github.com/Hwacc/pi-permission-guard#readme",
+	"bugs": {
+		"url": "https://github.com/Hwacc/pi-permission-guard/issues"
+	}
+}
