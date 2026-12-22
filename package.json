@@ -14,6 +14,8 @@
 	"files": [
 		"extensions",
 		"examples",
+		"install.sh",
+		"install.ps1",
 		"README.md"
 	],
 	"scripts": {

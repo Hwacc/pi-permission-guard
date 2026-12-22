@@ -49,6 +49,12 @@ pi install npm:@gotgenes/pi-permission-system
 Then install this guard:
 
 ```bash
+# One-shot scripts in this repo (host + guard + config check; safe to re-run):
+./install.sh                # macOS/Linux (add --dry-run to preview, --direct to skip Magpie)
+# Windows PowerShell:
+# powershell -ExecutionPolicy Bypass -File .\install.ps1
+
+# Manual route:
 # direct from GitHub (Pi package manager; git: ref)
 pi install git:github.com/Hwacc/pi-permission-guard
 
@@ -59,6 +65,8 @@ pi install "$HOME/.config/magpie/library/plugins/pi-permission-guard"
 # Windows PowerShell
 pi install "$env:USERPROFILE\.config\magpie\library\plugins\pi-permission-guard"
 ```
+
+The install scripts additionally: install the host package if `pi list` does not show it, import/inspect the guard (Magpie Library when `magpie` is available, otherwise `pi install git:...`), copy `examples/pi-permission-system.example.json` to `~/.pi/agent/extensions/pi-permission-system/config.json` **only when missing**, and otherwise warn (never silently overwrite; `--force-config`/`-ForceConfig` backs the old file up first).
 
 The guard registers `allow-benign-floor` only when `@gotgenes/pi-permission-system` emits `permissions:ready` for a session, and only takes effect if `config.json` names it in `authorizerChain` (next section).
 
