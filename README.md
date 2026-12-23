@@ -153,9 +153,10 @@ Extension code is not hot-reloaded: after `magpie library plugin update`, run
 qqbot gateway). A session still on the old code shows benign commands reaching
 the dialog with `matchedPattern: "*"`.
 
-headless `pi-qqbot` sessions load the extension explicitly through
-`additionalExtensionPaths` in the fork's `src/agent.ts` (built to `dist/agent.js`;
-repo `Hwacc/pi-qqbot`), pointing at the Library copy.
+Hosts that load extensions from a config list should list the Library copy there
+instead of hardcoding it in their source. For example, headless `pi-qqbot`
+sessions load whatever is listed in the deployment config's `extensions` array
+(`~/.pi/qqbot/pi-qqbot.json`), which is where the Library copy path belongs.
 
 ## Test
 
