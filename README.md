@@ -128,7 +128,7 @@ positional parameter, so a comma is the only way to slip a file in beside
 
 ## Install (Magpie Library)
 
-Standalone repo: `Hwacc/pi-permission-guard` (previously kept inside `Hwacc/pi-company-migration/pi-permission-guard`).
+Standalone repo: `Hwacc/pi-permission-guard`.
 
 ```bash
 # GitHub → Library (copy lives in ~/.config/magpie/library/plugins/pi-permission-guard)
